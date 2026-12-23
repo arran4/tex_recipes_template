@@ -1,10 +1,7 @@
 TEXFILE=book.tex
-PDF=$(TEXFILE:.tex=.pdf)
 
-all: $(PDF)
-
-$(PDF): $(TEXFILE)
-	latexmk $(TEXFILE)
+all:
+	latexmk -pdf -file-line-error -halt-on-error -interaction=nonstopmode $(TEXFILE)
 
 clean:
 	latexmk -C
