@@ -1,48 +1,33 @@
 # Sample Recipe Book
 
-This repository provides a LaTeX template for building a printable collection of recipes. Replace the sample files under `recipes/` with your own dishes and organise them into chapters of your choosing.
+This repository provides a LaTeX template for building a printable collection of recipes. Replace the sample files under `recipes/` with your own dishes and organise them into chapters in `book.tex`.
 
 ## Building
 
-You need the `latexmk` build tool and a LaTeX distribution. On Ubuntu systems you can install both with:
+Install Make, Python 3 (for the alphabetical list), latexmk, and a LaTeX distribution. On Debian or Ubuntu:
 
-```bash
-sudo apt-get install latexmk texlive-full
+```sh
+sudo apt-get install git make python3 latexmk texlive-latex-extra texlive-fonts-recommended texlive-science chktex
 ```
 
-On Gentoo you can emerge the same tools with:
+Alternatively, install `texlive-full` in place of the individual TeX Live groups.
 
-```bash
-sudo emerge --ask app-text/texlive dev-tex/latexmk
+On Gentoo:
+
+```sh
+sudo emerge --ask dev-vcs/git dev-build/make dev-lang/python app-text/texlive app-text/texlive-core dev-tex/latexmk dev-texlive/texlive-mathscience
 ```
 
-The `dev-texlive/texlive-mathscience` set provides the `siunitx` package used by some recipes.
+Build the book from the repository root:
 
-If you prefer a lighter environment, install only the packages listed below:
-
-```bash
-sudo apt-get install make latexmk texlive-latex-extra texlive-fonts-recommended
+```sh
 make
 ```
 
-The resulting `book.pdf` will contain a table of contents and an alphabetical index.
+The resulting `book.pdf` contains a table of contents and alphabetical recipe list and index. See [CONTRIBUTING.md](CONTRIBUTING.md) for adding a recipe, refreshing the list and running checks.
 
 ## Releasing
 
-When you create a tag, GitHub Actions will build the PDF and attach it to a release automatically. The repository also includes a `.gitlab-ci.yml` file so the same can be done with GitLab CI.
+A GitHub tag builds the PDF, runs the checks and attaches the PDF to a GitHub release. Ordinary pushes and pull requests build and check the book without uploading the PDF.
 
-## Coding Style
-
-All `.tex` files use spaces for indentation with two spaces per level. This is enforced in the repository's `.editorconfig` so editors can apply the same formatting automatically. Continuous integration runs `chktex` to flag common formatting mistakes and also compiles each recipe individually to catch errors early.
-
-## AI Agent Notes
-
-If you use an AI coding assistant such as Codex to modify this repository, make sure to follow the guidelines in `AGENTS.md`. After editing recipes run:
-
-```bash
-scripts/check_formatting.sh
-scripts/check_compile.sh
-make
-```
-
-to verify formatting and compilation before committing your changes.
+The repository includes a legacy GitLab CI definition; the GitHub workflow is the supported release path.
