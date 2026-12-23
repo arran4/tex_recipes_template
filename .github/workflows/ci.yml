@@ -111,10 +111,12 @@ jobs:
         with:
           root_file: book.tex
       - name: Upload PDF
+        if: ${{ needs.route.outputs.run_release == 'true' }}
         uses: actions/upload-artifact@v4
         with:
           name: book
           path: book.pdf
+          retention-days: 1
 
   publish-draft:
     name: Publish draft release assets
